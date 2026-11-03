@@ -87,6 +87,7 @@ import zozylenko from '@/public/img/main/doctors/zozylenko.jpg';
 import kotova from '@/public/img/main/doctors/kotova.png';
 import levina from '@/public/img/main/doctors/levina.jpg';
 import pokul from '@/public/img/main/doctors/pokul.jpg';
+import kuramshina from '@/public/img/main/doctors/kuramshina.jpg';
 
 const doctors = [
   {
@@ -319,6 +320,14 @@ const doctors = [
     spec: 'невролог',
     workYear: 'стаж 28 лет',
     foto: levina,
+    link: 'doctors/velikjanina',
+  },
+  {
+    id: id++,
+    fio: 'Курамшина Оксана Викторовна',
+    spec: 'врач-педиатр',
+    workYear: 'стаж 21 год',
+    foto: kuramshina,
     link: 'doctors/velikjanina',
   },
   // {
