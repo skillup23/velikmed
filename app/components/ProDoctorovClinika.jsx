@@ -2,7 +2,7 @@ import Script from 'next/script';
 
 export default function ProDoctorovClinika() {
   return (
-    <div className="mt-8">
+    <div className="mt-8 bg-gray-100 hover:bg-gray-200 rounded-lg shadow-md p-4 flex flex-col items-center justify-center text-center">
       <div
         id="pd_widget_column"
         className="pd_widget_column "
@@ -10,7 +10,7 @@ export default function ProDoctorovClinika() {
       >
         <a target="_blank" href="https://prodoctorov.ru/">
           <img
-            className="pd_logo"
+            className="pd_logo mx-auto"
             width="132"
             src="https://prodoctorov.ru/static/_v1/pd/logos/logo-pd-widget.png"
           />

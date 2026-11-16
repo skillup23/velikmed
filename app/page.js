@@ -6,11 +6,12 @@ import oKlinike from '@/public/img/main/o-klinike2.jpg';
 import yandexGood from '@/public/img/main/yandexGood.webp';
 import news1 from '@/public/img/news/1.jpg';
 import news2 from '@/public/img/news/article2.jpg';
-import news3 from '@/public/img/news/VelikmedMart2026.jpg';
-import sales1 from '@/public/img/main/sales/sales1-10082026.jpg';
-import sales2 from '@/public/img/main/sales/sales2-10082026.jpg';
-import sales3 from '@/public/img/main/sales/sales3-10082026.jpg';
-import sales4 from '@/public/img/main/sales/sales4-10082026.jpg';
+import news3 from '@/public/img/news/article3.jpg';
+import news4 from '@/public/img/news/article4.jpg';
+// import sales1 from '@/public/img/main/sales/sales1-10082026.jpg';
+// import sales2 from '@/public/img/main/sales/sales2-10082026.jpg';
+// import sales3 from '@/public/img/main/sales/sales3-10082026.jpg';
+// import sales4 from '@/public/img/main/sales/sales4-10082026.jpg';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Suspense, lazy } from 'react';
@@ -321,7 +322,7 @@ export default function Home() {
         <div className="container mx-auto px-5">
           <Heading>Новости</Heading>
           <div className="mt-6 flex flex-col sm:flex-row gap-4">
-            <Image
+            {/* <Image
               src={news3}
               width={500}
               height={800}
@@ -329,15 +330,33 @@ export default function Home() {
               loading="lazy"
               quality={75}
               className="w-full sm:w-1/2 h-full border-orange border-2 rounded-xl"
-            />
-            <ul className="flex flex-col gap-4">
+            /> */}
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Image
+                src={news3}
+                width={500}
+                height={800}
+                alt="Гастроскопия в полном сознании и с местной анестезией"
+                loading="lazy"
+                quality={75}
+                className="w-full h-full border-orange border-2 rounded-xl"
+              />
+              <Image
+                src={news4}
+                width={500}
+                height={800}
+                alt="Педиатор приедет на дом к ребенку"
+                loading="lazy"
+                quality={75}
+                className="w-full h-full border-orange border-2 rounded-xl"
+              />
               <Link href="/news/article1" className="group">
                 <li className="flex flex-col sm:flex-row rounded-xl border-orange border-2 overflow-hidden">
                   <Image
                     src={news1}
                     width={200}
                     height={200}
-                    alt="Фото"
+                    alt="Великжанина Елена Анатольевна - врач акушер-гинеколог"
                     loading="lazy"
                     quality={75}
                     className="w-full sm:w-1/3 h-full"
@@ -361,14 +380,13 @@ export default function Home() {
                   </div>
                 </li>
               </Link>
-
               <Link href="/news/article2" className="group">
                 <li className="flex flex-col sm:flex-row rounded-xl border-orange border-2 overflow-hidden">
                   <Image
                     src={news2}
                     width={200}
                     height={200}
-                    alt="Фото"
+                    alt="Сферогель"
                     loading="lazy"
                     quality={75}
                     className="w-full sm:w-1/3 h-full"

@@ -148,6 +148,14 @@ const doctors = [
   },
   {
     id: id++,
+    fio: 'Курамшина Оксана Викторовна',
+    spec: 'врач-педиатр',
+    workYear: 'стаж 21 год',
+    foto: kuramshina,
+    link: 'doctors/kuramshina',
+  },
+  {
+    id: id++,
     fio: 'Зозуленко Татьяна Юрьевна',
     spec: 'гастроэнтеролог',
     workYear: 'стаж 10 лет',
@@ -320,14 +328,6 @@ const doctors = [
     spec: 'невролог',
     workYear: 'стаж 28 лет',
     foto: levina,
-    link: 'doctors/velikjanina',
-  },
-  {
-    id: id++,
-    fio: 'Курамшина Оксана Викторовна',
-    spec: 'врач-педиатр',
-    workYear: 'стаж 21 год',
-    foto: kuramshina,
     link: 'doctors/velikjanina',
   },
   // {
