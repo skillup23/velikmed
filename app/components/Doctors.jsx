@@ -1,99 +1,101 @@
-"use client";
+'use client';
 
-import { doctors } from "@/public/data/data";
-import Image from "next/image";
-import Link from "next/link";
-import { useRef, useState } from "react";
+import { doctors } from '@/public/data/data';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useRef } from 'react';
+import { PiArrowLeftBold, PiArrowRightBold } from 'react-icons/pi';
 
 export default function Doctors() {
-  const [isShowAll, setIsShowAll] = useState(false);
-  const componentRef = useRef(null); // Создаем ссылку на компонент
+  const scrollRef = useRef(null);
 
-  const toggleShowAll = () => {
-    const wasShowAll = isShowAll; // Проверяем состояние открыто или нет
-    setIsShowAll(!isShowAll);
-
-    // Прокручиваем страницу только при нажатии на кнопку "Скрыть"
-    if (wasShowAll && componentRef.current) {
-      const componentTop = componentRef.current.getBoundingClientRect().top;
-      const offset = 80; // Смещение в 80 пикселей вверх
-      window.scrollTo({
-        top: window.scrollY + componentTop - offset,
-        behavior: "smooth",
-      });
-    }
+  const scrollByAmount = (direction) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({
+      left: direction * 320,
+      behavior: 'smooth',
+    });
   };
 
-  // Первые три элемента всегда видны
-  const initialItems = doctors.slice(0, 3);
-  // Остальные элементы, которые будут анимироваться
-  const additionalItems = doctors.slice(3);
-
   return (
-    <div className="flex flex-col" ref={componentRef}>
-      {/* Привязываем ссылку к компоненту */}
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-x-6 animate-simple">
-        {/* Первые три элемента */}
-        {initialItems.map(({ id, fio, spec, workYear, foto, link }) => {
+    <div className="mt-6">
+      {/* Верхняя панель: ссылка на всех врачей + стрелки */}
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <Link
+          href="/doctors"
+          className="text-[14px] sm:text-[15px] font-bold text-orange hover:text-orange-dark transition-colors"
+        >
+          Все специалисты ({doctors.length}) →
+        </Link>
+
+        <div className="hidden sm:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollByAmount(-1)}
+            aria-label="Прокрутить влево"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-border-soft bg-white text-graphite hover:border-orange hover:text-orange transition-colors cursor-pointer"
+          >
+            <PiArrowLeftBold className="text-[16px]" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByAmount(1)}
+            aria-label="Прокрутить вправо"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-border-soft bg-white text-graphite hover:border-orange hover:text-orange transition-colors cursor-pointer"
+          >
+            <PiArrowRightBold className="text-[16px]" />
+          </button>
+        </div>
+      </div>
+
+      {/* Горизонтальная лента врачей */}
+      <div
+        ref={scrollRef}
+        className="doctors-scroll flex gap-5 overflow-x-auto pb-5 snap-x snap-mandatory scroll-smooth"
+      >
+        {doctors.map(({ id, fio, spec, workYear, foto, link }) => {
+          const href = link.startsWith('/') ? link : `/${link}`;
+
           return (
             <Link
               key={id}
-              className="mb-6 pt-6 md:pt-8 px-6 flex flex-col items-start justify-between bg-white rounded-xl gap-[10px] md:gap-3 overflow-hidden"
-              href={link}
+              href={href}
+              className="group snap-start shrink-0 w-[250px] sm:w-[275px] flex flex-col overflow-hidden rounded-3xl border border-border-soft bg-white transition-all hover:border-orange/45 hover:shadow-md"
             >
-              <h4 className="leading-6 md:leading-8">{fio}</h4>
-              <h6 className="my-auto py-2 px-[18px] text-orange border border-orange rounded-2xl inline-block">
-                {spec}
-              </h6>
-              <h6 className="z-10">{workYear}</h6>
-              <Image
-                src={foto}
-                width={350}
-                height={350}
-                alt="Специалист Клиники"
-                loading="lazy"
-                className="-mt-6 ml-6 -mr-6 items-end"
-              />
-            </Link>
-          );
-        })}
+              {/* Фото врача в единой рамке */}
+              <div className="relative h-[260px] w-full bg-white overflow-hidden">
+                <Image
+                  src={foto}
+                  alt={fio}
+                  fill
+                  loading="lazy"
+                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </div>
 
-        {/* Остальные элементы с анимацией */}
-        {additionalItems.map(({ id, fio, spec, workYear, foto, link }) => {
-          return (
-            <Link
-              key={id + 3} // Индекс смещен на 3, чтобы избежать конфликтов
-              className={`px-6 flex flex-col items-start justify-between bg-white rounded-xl gap-[10px] md:gap-3 transition-all duration-300 ease-in-out overflow-hidden ${
-                isShowAll
-                  ? "mb-6 pt-6 md:pt-8 opacity-100 max-h-[500px]"
-                  : "mb-0 pt-0 md:pt-0 opacity-0 max-h-0"
-              }`}
-              href={link}
-            >
-              <h4 className="leading-6 md:leading-8">{fio}</h4>
-              <h6 className="my-auto py-2 px-[18px] text-orange border border-orange rounded-2xl inline-block">
-                {spec}
-              </h6>
-              <h6 className="z-10">{workYear}</h6>
-              <Image
-                src={foto}
-                width={350}
-                height={350}
-                loading="lazy"
-                alt="Специалист Клиники"
-                className="w-[454px] -mt-6 ml-6 -mr-6 items-end"
-              />
+              {/* Текстовая часть */}
+              <div className="flex flex-1 flex-col p-5">
+                <span className="text-[12px] font-semibold uppercase tracking-wide text-orange">
+                  {spec}
+                </span>
+
+                <h4 className="mt-1.5 text-[16px] sm:text-[17px] font-bold leading-snug text-graphite group-hover:text-orange transition-colors">
+                  {fio}
+                </h4>
+
+                <div className="mt-auto pt-4 flex items-center justify-between border-t border-border-soft/70">
+                  <span className="text-[13px] font-semibold text-graphite-muted">
+                    {workYear}
+                  </span>
+                  <span className="text-[13px] font-bold text-orange group-hover:translate-x-1 transition-transform">
+                    Профиль →
+                  </span>
+                </div>
+              </div>
             </Link>
           );
         })}
       </div>
-      {/* Кнопка */}
-      <button
-        onClick={toggleShowAll}
-        className="w-full sm:w-80 mx-auto mt-6 sm:mt-8 p-2 text-[18px] sm:text-[24px] uppercase border-2 border-gray-dark hover:bg-white rounded-lg cursor-pointer animate-simple"
-      >
-        {isShowAll ? "Скрыть" : "Все специалисты"}
-      </button>
     </div>
   );
 }

@@ -1,31 +1,12 @@
 let id = 0;
 
 const navLinks = [
-  {
-    id: id++,
-    url: '/#uslugi',
-    title: 'Услуги',
-  },
-  {
-    id: id++,
-    url: '/#doctors',
-    title: 'Специалисты',
-  },
-  {
-    id: id++,
-    url: '/#oklinike',
-    title: 'О клинике',
-  },
-  {
-    id: id++,
-    url: '/#sales',
-    title: 'Акции',
-  },
-  {
-    id: id++,
-    url: '/#contacts',
-    title: 'Контакты',
-  },
+  { id: 1, url: '/uslugi', title: 'Услуги' },
+  { id: 2, url: '/pediatrics', title: 'Педиатрия' },
+  { id: 3, url: '/doctors', title: 'Врачи' },
+  { id: 4, url: '/about', title: 'О клинике' },
+  { id: 5, url: '/reviews', title: 'Отзывы' },
+  { id: 6, url: '/contacts', title: 'Контакты' },
 ];
 
 const princips = [
@@ -76,16 +57,16 @@ import marinec from '@/public/img/main/doctors/marinec.jpg';
 import muhamedzhanova from '@/public/img/main/doctors/muhamedzhanova.jpg';
 import ozeren from '@/public/img/main/doctors/ozeren.jpg';
 import panferova from '@/public/img/main/doctors/panferova.png';
-import sinanskaya from '@/public/img/main/doctors/sinanskaya.jpg';
+// import sinanskaya from '@/public/img/main/doctors/sinanskaya.jpg';
 import sis from '@/public/img/main/doctors/sis.png';
-import skobelev from '@/public/img/main/doctors/skobelev.jpg';
+// import skobelev from '@/public/img/main/doctors/skobelev.jpg';
 import urban from '@/public/img/main/doctors/urban.jpg';
 import velikjanina from '@/public/img/main/doctors/velikjanina1.png';
 import velikzhanin from '@/public/img/main/doctors/velikzhanin.png';
 import zozylenko from '@/public/img/main/doctors/zozylenko.jpg';
 // import doctorNoFon from '@/public/img/main/doctors/doctorNoFon.png';
 import kotova from '@/public/img/main/doctors/kotova.png';
-import levina from '@/public/img/main/doctors/levina.jpg';
+// import levina from '@/public/img/main/doctors/levina.jpg';
 import pokul from '@/public/img/main/doctors/pokul.jpg';
 import kuramshina from '@/public/img/main/doctors/kuramshina.jpg';
 
@@ -440,4 +421,82 @@ const documents = [
   },
 ];
 
-export { doctors, documents, navLinks, princips };
+// Акции: пока массив пуст — вся секция скрыта
+const activeSales = [
+  // Пример, когда появятся акции:
+  // {
+  //   id: 1,
+  //   title: 'Название акции',
+  //   href: '/img/main/sales/sales1.pdf',
+  //   image: sales1,
+  // },
+];
+
+// Жизнь клиники, статьи и мероприятия (легко добавлять новые карточки)
+import news1 from '@/public/img/news/1.jpg';
+import news2 from '@/public/img/news/article2.jpg';
+const clinicNews = [
+  {
+    id: 1,
+    tag: 'Статья · Красота&Спорт',
+    title: 'Елена Анатольевна Великжанина',
+    excerpt:
+      'Врач акушер-гинеколог со стажем, организатор здравоохранения, главный врач и основатель многопрофильной клиники «ВеликМед».',
+    image: news1,
+    alt: 'Великжанина Елена Анатольевна — врач акушер-гинеколог',
+    href: '/news/article1',
+  },
+  {
+    id: 2,
+    tag: 'Статья · Красота&Спорт',
+    title: '«ВеликМед»: медицина, в которую хочется вернуться',
+    excerpt:
+      'О подходе к лечению, команде и заботе о пациентах. Автор: Елена Анатольевна Великжанина.',
+    image: news2,
+    alt: 'Сферогель — статья клиники ВеликМед',
+    href: '/news/article2',
+  },
+];
+
+const galleryPhotos = [
+  {
+    id: 1,
+    src: '/img/gallery/1.jpg',
+    alt: 'Фото клиники ВеликМЕД 1',
+  },
+  {
+    id: 2,
+    src: '/img/gallery/2.jpg',
+    alt: 'Фото клиники ВеликМЕД 2',
+  },
+  {
+    id: 3,
+    src: '/img/gallery/3.jpg',
+    alt: 'Фото клиники ВеликМЕД 3',
+  },
+  {
+    id: 4,
+    src: '/img/gallery/4.jpg',
+    alt: 'Фото клиники ВеликМЕД 4',
+  },
+  {
+    id: 5,
+    src: '/img/gallery/5.jpg',
+    alt: 'Фото клиники ВеликМЕД 5',
+  },
+  {
+    id: 6,
+    src: '/img/gallery/6.jpg',
+    alt: 'Фото клиники ВеликМЕД 6',
+  },
+];
+
+export {
+  doctors,
+  documents,
+  princips,
+  navLinks,
+  clinicNews,
+  activeSales,
+  galleryPhotos,
+};

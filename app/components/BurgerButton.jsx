@@ -1,21 +1,25 @@
 export default function BurgerButton({ isOpen }) {
   return (
-    <div className="flex sm:hidden hamburger-lines">
+    <button
+      type="button"
+      aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
+      className="flex lg:hidden hamburger-lines cursor-pointer"
+    >
       <span
-        className={`line transition-transform ${
-          isOpen ? `rotate-45 translate-y-[9px]` : `origin-[0%_0%]`
+        className={`line transition-transform duration-200 ${
+          isOpen ? 'rotate-45 translate-y-[8.5px]' : 'origin-[0%_0%]'
         }`}
       ></span>
       <span
-        className={`line transition-transform ${
-          isOpen ? `scale-y-0` : `origin-[0%_0%]`
+        className={`line transition-opacity duration-200 ${
+          isOpen ? 'opacity-0' : 'opacity-100'
         }`}
       ></span>
       <span
-        className={`line transition-transform ${
-          isOpen ? `-rotate-45 -translate-y-[9px]` : `origin-[0%_100%]`
+        className={`line transition-transform duration-200 ${
+          isOpen ? '-rotate-45 -translate-y-[8.5px]' : 'origin-[0%_100%]'
         }`}
       ></span>
-    </div>
+    </button>
   );
 }

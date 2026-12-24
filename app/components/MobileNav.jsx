@@ -1,60 +1,67 @@
-import yslugi1 from '@/public/img/main/yslugi1.png';
-import Image from 'next/image';
 import Link from 'next/link';
+import { MdOutlineAccessTimeFilled } from 'react-icons/md';
 import { PiMapPinFill, PiPhoneFill } from 'react-icons/pi';
 
 export default function MobileNav({ navLinks, isOpen, openMobileMenu }) {
   return (
     <div
-      className={`${
-        isOpen ? `translate-x-0` : `-translate-x-full`
-      } flex lg:hidden absolute w-full h-dvh bg-orange p-6 top-[66px] sm:top-[93px] flex-col gap-10 animate-simple z-30`}
+      className={`fixed inset-x-0 top-[94px] sm:top-[98px] h-[calc(100dvh-94px)] sm:h-[calc(100dvh-98px)] z-50 lg:hidden bg-[#F8F5EF] border-t border-border-soft transition-transform duration-300 ease-in-out ${
+        isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
+      }`}
     >
-      {navLinks.map(({ id, url, title }) => {
-        return (
-          <Link
-            key={id}
-            href={url}
-            onClick={() => {
-              openMobileMenu();
-            }}
-            className="text-[20px] text-white uppercase font-medium tracking-wide hover:text-gray-light animate-simple"
+      <div className="flex h-full flex-col justify-between overflow-y-auto px-5 py-6 pb-32">
+        {/* Навигация */}
+        <nav className="flex flex-col divide-y divide-border-soft">
+          {navLinks.map(({ id, url, title }) => (
+            <Link
+              key={id}
+              href={url}
+              onClick={openMobileMenu}
+              className="py-4 text-[18px] font-bold text-graphite hover:text-orange transition-colors flex items-center justify-between"
+            >
+              <span>{title}</span>
+              <span className="text-orange/70 text-[20px] leading-none">→</span>
+            </Link>
+          ))}
+        </nav>
+
+        {/* Контакты и кнопка записи */}
+        <div className="mt-8 rounded-2xl border border-border-soft bg-white p-5 space-y-4">
+          <a
+            href="tel:89182468877"
+            className="flex items-center gap-3 text-graphite hover:text-orange transition-colors"
           >
-            {title}
-          </Link>
-        );
-      })}
+            <PiPhoneFill className="text-[22px] text-orange shrink-0" />
+            <span className="text-[17px] font-bold">+7 (918) 246-88-77</span>
+          </a>
 
-      <Image
-        src={yslugi1}
-        width="auto"
-        height="auto"
-        alt="Услуги"
-        className="w-[177px] absolute top-[240px] right-9"
-      />
+          <a
+            href="https://yandex.ru/maps/-/CHqAJMJV"
+            target="_blank"
+            className="flex items-center gap-3 text-graphite-muted hover:text-orange transition-colors"
+          >
+            <PiMapPinFill className="text-[22px] text-sage shrink-0" />
+            <span className="text-[14px] font-medium">
+              г. Краснодар, ул. Лавочкина, 21
+            </span>
+          </a>
 
-      <div className="text-white">
-        <Link
-          href="https://yandex.ru/maps/-/CHqAJMJV"
-          target="_blank"
-          className="mt-[100px] mx-auto flex w-full items-center justify-center gap-2"
-        >
-          <PiMapPinFill className="text-[32px] " />
-          <p>Краснодар, ул. Лавочкина 21</p>
-        </Link>
-        <Link
-          href="tel:89182468877"
-          className="mt-[13px] flex w-full items-center justify-center gap-2"
-        >
-          <PiPhoneFill className="text-[32px]" />
-          <p className="text-[18px]">+7 (918) 246-88-77</p>
-        </Link>
+          <div className="flex items-start gap-3 text-graphite-muted">
+            <MdOutlineAccessTimeFilled className="text-[22px] text-sage shrink-0 mt-0.5" />
+            <span className="text-[13px] font-medium leading-5">
+              пн–пт 8:00–19:00
+              <br />
+              сб, вс 9:00–15:00
+            </span>
+          </div>
 
-        <p className="mt-8 text-center text-[14px]">
-          Часы приема: <br />
-          понедельник-пятница 8:00 - 19:00
-          <br /> суббота, воскресенье 9:00 - 15:00
-        </p>
+          <a
+            href="tel:89182468877"
+            className="mt-2 block w-full rounded-xl bg-orange py-3 text-center text-[15px] font-semibold text-white hover:bg-orange-dark transition-colors"
+          >
+            Записаться по телефону
+          </a>
+        </div>
       </div>
     </div>
   );

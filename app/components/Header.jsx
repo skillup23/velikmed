@@ -28,79 +28,74 @@ export default function Header() {
   }
 
   return (
-    <header>
-      <div>
-        <div className="container mx-auto pt-[6px] pb-[3px] xl:py-0 px-5 flex justify-between items-center">
-          <Link href="/">
-            <Image
-              src={logo}
-              width={400}
-              height={150}
-              alt="Лого"
-              className="w-[145px] xl:w-[262px] cursor-pointer"
-              loading="lazy"
-            />
-          </Link>
-
-          {/* <!-- Бургер меню кнопка --> */}
-          <div
-            onClick={() => {
-              openMobileMenu();
-            }}
-          >
-            <BurgerButton isOpen={isOpen}></BurgerButton>
+    <header className="sticky top-0 z-40 bg-white border-b border-border-soft">
+      {/* Верхняя тонкая полоска с часами работы */}
+      <div className="bg-sage-dark">
+        <div className="container mx-auto px-5">
+          <div className="flex items-center justify-center sm:justify-between py-1.5 text-[12px] sm:text-[13px] font-medium text-white/95">
+            <a
+              href="https://yandex.ru/maps/-/CHqAJMJV"
+              target="_blank"
+              className="hidden sm:flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <PiMapPinFill className="text-[16px]" />
+              <span>г. Краснодар, ул. Лавочкина, 21</span>
+            </a>
+            <span className="text-center">
+              пн–пт 8:00–19:00 | сб–вс 9:00–15:00
+            </span>
           </div>
+        </div>
+      </div>
 
-          {/* <!-- Ссылки телефон и адрес --> */}
-          <a
-            href="https://yandex.ru/maps/-/CHqAJMJV"
-            target="_blank"
-            className="hidden md:flex items-center gap-1 hover:text-orange animate-simple"
-          >
-            <PiMapPinFill className="text-[30px] text-orange" />
-            <p>
-              г. Краснодар, <br /> ул. Лавочкина 21
-            </p>
-          </a>
+      {/* Основная строка шапки */}
+      <div className="container mx-auto px-5 py-3 flex items-center justify-between gap-4">
+        <Link href="/" className="shrink-0">
+          <Image
+            src={logo}
+            width={400}
+            height={150}
+            alt="Клиника ВеликМЕД"
+            className="w-[145px] xl:w-[190px] cursor-pointer"
+            priority
+          />
+        </Link>
+
+        {/* Навигация (десктоп) */}
+        <nav className="hidden lg:flex items-center gap-6">
+          {navLinks.map(({ id, url, title }) => (
+            <Link
+              key={id}
+              href={url}
+              className="text-[15px] font-semibold text-graphite hover:text-orange transition-colors"
+            >
+              {title}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Телефон + кнопка записи (десктоп) */}
+        <div className="hidden md:flex items-center gap-4 shrink-0">
           <a
             href="tel:89182468877"
-            target="_blank"
-            className="hidden md:flex items-center gap-1 hover:text-orange animate-simple"
+            className="flex items-center gap-1.5 text-graphite hover:text-orange transition-colors"
           >
-            <PiPhoneFill className="text-[30px] text-orange" />
-            <p className="text-[18px] font-bold">+7 (918) 246-88-77</p>
+            <PiPhoneFill className="text-[20px] text-orange" />
+            <span className="text-[15px] font-bold whitespace-nowrap">
+              +7 (918) 246-88-77
+            </span>
           </a>
-          <ButtonFeed style="hidden md:block bg-orange" />
+          <ButtonFeed style="bg-orange !px-6 !py-2.5 !text-[14px] !normal-case font-semibold" />
         </div>
-      </div>
 
-      <div className="bg-gray-dark">
-        <div className="container mx-auto px-5">
-          <h6 className="hidden sm:block py-[12.5px] text-white text-center tracking-normal">
-            Часы приема: понедельник-пятница с 8:00 до 19:00 | суббота,
-            воскресенье с 9:00 до 15:00
-          </h6>
-          <h6 className="block sm:hidden py-[7.5px] text-white text-center tracking-normal text-[12px]">
-            Понедельник-пятница с 8:00 до 19:00 <br /> Суббота, воскресенье с
-            9:00 до 15:00
-          </h6>
+        {/* Бургер (мобилка) */}
+        <div
+          onClick={() => {
+            openMobileMenu();
+          }}
+        >
+          <BurgerButton isOpen={isOpen} />
         </div>
-      </div>
-
-      <div className="bg-orange hidden sm:block">
-        <nav className="container h-[74px] mx-auto px-5 flex justify-between items-center">
-          {navLinks.map(({ id, url, title }) => {
-            return (
-              <Link
-                key={id}
-                href={url}
-                className="text-[20px] text-white uppercase font-medium tracking-wide hover:text-gray-light animate-simple"
-              >
-                {title}
-              </Link>
-            );
-          })}
-        </nav>
       </div>
 
       <MobileNav

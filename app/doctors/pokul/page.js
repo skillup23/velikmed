@@ -1,5 +1,5 @@
 import ButtonFeed from '@/app/components/ButtonFeed';
-import foto from '@/public/img/main/doctors/kyarimova.jpg';
+import foto from '@/public/img/main/doctors/pokul.jpg';
 import Image from 'next/image';
 
 export const metadata = {
@@ -93,7 +93,7 @@ export default function Pokul() {
                 'Патологии печени',
                 'Заболевания поджелудочной железы',
               ],
-              experienceYears: '4',
+              experienceYears: '33',
               image: 'https://velikmed.ru/img/main/doctors/pokul.jpg',
             },
           ]),
@@ -118,7 +118,7 @@ export default function Pokul() {
                 Покуль Лилиана Викторовна
               </h1>
               <p className="text-lg">акушер-гинеколог, онколог</p>
-              <p className="mb-8 text-lg">стаж 4 года</p>
+              <p className="mb-8 text-lg">стаж 33 года</p>
 
               <ButtonFeed style={'bg-orange mt-auto'} />
             </div>
