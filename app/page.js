@@ -1,20 +1,20 @@
-import bannerMain from '@/public/img/main/bannerMain3.png';
-import bannerMainFon from '@/public/img/main/bannerMainFon.svg';
-import bannerMainFonMob from '@/public/img/main/bannerMainFonMob2.svg';
-import yandexGood from '@/public/img/main/yandexGood.webp';
+import bannerMain from "@/public/img/main/bannerMain3.png";
+import bannerMainFon from "@/public/img/main/bannerMainFon.svg";
+import bannerMainFonMob from "@/public/img/main/bannerMainFonMob2.svg";
+import yandexGood from "@/public/img/main/yandexGood.webp";
 
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from "next/image";
+import Link from "next/link";
 
-import ButtonFeed from './components/ButtonFeed';
-import Doctors from './components/Doctors';
-import Heading from './components/Heading';
-import Princips from './components/Princips';
-import SliderFeedback from './components/SliderFeedback';
-import UslugiMain from './components/UslugiMain';
-import YandexMap2 from './components/YandexMap2';
-import ClinicGallery from './components/ClinicGallery';
-import { clinicNews, activeSales } from '@/public/data/data';
+import { activeSales, clinicNews } from "@/public/data/data";
+import ButtonFeed from "./components/ButtonFeed";
+import ClinicGallery from "./components/ClinicGallery";
+import Doctors from "./components/Doctors";
+import Heading from "./components/Heading";
+import Princips from "./components/Princips";
+import SliderFeedback from "./components/SliderFeedback";
+import UslugiMain from "./components/UslugiMain";
+import YandexMap2 from "./components/YandexMap2";
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
       {/* ----------------- Первый экран ----------------------- */}
       <section className="pt-6 sm:pt-10">
         <div className="container mx-auto px-5">
-          <div className="relative overflow-hidden rounded-3xl border border-border-soft bg-white p-6 sm:p-10 lg:p-12 flex flex-col sm:flex-row items-center justify-between gap-8">
+          <div className="relative overflow-hidden rounded-3xl border border-border-soft bg-orange-light py-6 pl-6 pr-0 sm:py-10 sm:pl-10 lg:py-12 lg:pl-12 flex flex-col sm:flex-row items-center justify-between gap-8">
             {/* Левая часть: текст и кнопки */}
             <div className="relative z-10 sm:w-1/2">
               <span className="mb-4 inline-flex items-center rounded-full bg-brand-soft/60 px-3.5 py-1 text-[12px] sm:text-[13px] font-semibold text-orange">
@@ -173,12 +173,12 @@ export default function Home() {
                 {/* Чипы направлений и лабораторий-партнёров */}
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   {[
-                    'Лаборатория ИНВИТРО',
-                    'Лаборатория CL',
-                    'Педиатрия и вызов на дом',
-                    'УЗИ-диагностика',
-                    'Малоинвазивная хирургия',
-                    'Больничный лист (ЭЛН)',
+                    "Лаборатория ИНВИТРО",
+                    "Лаборатория CL",
+                    "Педиатрия и вызов на дом",
+                    "УЗИ-диагностика",
+                    "Малоинвазивная хирургия",
+                    "Больничный лист (ЭЛН)",
                   ].map((label) => (
                     <span
                       key={label}
@@ -317,7 +317,7 @@ export default function Home() {
 
             <div
               className={`mt-6 grid grid-cols-1 gap-5 ${
-                clinicNews.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
+                clinicNews.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
               }`}
             >
               {clinicNews.map(
